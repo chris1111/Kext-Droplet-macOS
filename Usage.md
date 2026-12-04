@@ -11,6 +11,6 @@ Move Kext-Droplet-macOS on your Desktop
 
 ![Screenshot 3](https://github.com/chris1111/Kext-Droplet-macOS/blob/Master/Pics/Screenshot%203.png)
 
-Warning: SIP Enable ⬇︎
 
+#### Warning: SIP Enable ⬇︎ You will not be able to use the Application
 ![Sip Enable](https://github.com/chris1111/Kext-Droplet-macOS/blob/Master/Pics/Screenshot%20SIP.png)
