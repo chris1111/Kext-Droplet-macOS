@@ -7,7 +7,7 @@ A Tool to install kexts in macOS versions 11, 12, 13, 14, 15 and 26
 
 Usage ➦ [Readme](https://github.com/chris1111/Kext-Droplet-macOS/blob/Master/Usage.md) | [Video](https://github.com/chris1111/Kext-Droplet-macOS/blob/Master/Video.md)
 
-![Screenshot Intro](https://github.com/chris1111/Kext-Droplet-macOS/blob/Master/Pics/Screenshot%20Intro.png)
+![Screenshot Intro](https://github.com/chris1111/Kext-Droplet-macOS/blob/Master/Pics/DMG.png)
 
 #### Download ➤ [Kext-Droplet-macOS](https://github.com/chris1111/Kext-Droplet-macOS/releases/tag/V1)
 
