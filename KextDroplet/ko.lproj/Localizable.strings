@@ -1,0 +1,61 @@
+/* Localizable.strings — Kext-Droplet-macOS (ko) */
+/*  Created by chris1111 on 03/12/26. */
+
+/* Menu bar */
+"MENU_ABOUT" = "Kext-Droplet-macOS 정보";
+"MENU_QUIT" = "Kext-Droplet-macOS 종료";
+"MENU_LOG" = "로그";
+"MENU_SAVE_LOG" = "로그 저장…";
+"MENU_EDIT" = "편집";
+"MENU_CUT" = "오려두기";
+"MENU_COPY" = "복사하기";
+"MENU_PASTE" = "붙이기";
+"MENU_SELECT_ALL" = "모두 선택";
+
+/* Save panel */
+"SAVE_PANEL_TITLE" = "설치 로그 저장";
+
+/* Drop zone */
+"DROP_TITLE" = "여기에 kext를 놓으십시오";
+"DROP_SUBTITLE" = "서드파티 .kext 번들 — 여러 파일 및 폴더 지원";
+
+/* SIP row */
+"SIP_ROW_OK" = "SIP: 비활성화됨 — 서드파티 kext 준비 완료";
+
+/* Queue */
+"QUEUE_EMPTY" = "아직 추가된 kext가 없습니다.";
+
+/* Buttons */
+"BUTTON_CLEAR" = "지우기";
+"BUTTON_INSTALL" = "kext %d개 설치";
+"BUTTON_INSTALLING" = "설치 중…";
+"BUTTON_QUIT" = "종료";
+
+/* Status messages */
+"STATUS_WAITING" = "kext를 기다리는 중… 위에 서드파티 .kext 번들을 놓으십시오.";
+"STATUS_NO_INSTALLABLE" = "설치 가능한 kext가 없습니다 — Apple kext와 잘못된 번들은 거부됩니다.";
+"STATUS_READY" = "/Library/Extensions에 설치할 준비가 된 kext %d개.";
+"STATUS_INSTALLING" = "설치 중… 대화상자에서 관리자 암호를 입력하십시오.";
+"STATUS_CANCELED" = "설치가 취소되었습니다.";
+"STATUS_FAILED" = "설치 실패 — 아래 로그를 참조하십시오.";
+"STATUS_SIP_ENABLED" = "SIP가 활성화되어 있어 설치가 거부되었습니다.";
+"STATUS_DONE" = "완료 — kext %d개가 설치되었습니다. 불러오려면 Mac을 다시 시작하십시오. macOS가 보안 메시지를 표시하면 시스템 설정 ▸ 개인 정보 보호 및 보안에서 kext를 허용하십시오.";
+"STATUS_TOUCH_FAILED" = "kext %d개가 설치되었지만 캐시 새로 고침에 실패했습니다. 터미널에서 sudo touch /Library/Extensions을 실행한 후 다시 시작하십시오.";
+"STATUS_PARTIAL" = "kext %d/%d개 설치됨 — 아래 로그를 참조하십시오.";
+"STATUS_NOT_RUN" = "아무것도 설치되지 않았습니다 — sudo 스크립트가 실행되지 않았습니다.";
+"STATUS_NO_VALID" = "설치할 수 있는 유효한 kext가 없습니다.";
+
+/* Alerts */
+"SIP_ALERT_TITLE" = "시스템 무결성 보호(SIP)가 활성화되어 있습니다";
+"SIP_ALERT_BODY" = "SIP가 활성화되어 있는 동안에는 서드파티 kext를 설치할 수 없습니다.\n\nmacOS 복구 모드로 부팅하고 터미널을 연 뒤 다음을 실행하십시오:\n    csrutil disable\n\n그런 다음 재시작하고 Kext-Droplet-macOS를 다시 여십시오.\n\n응용 프로그램이 곧 종료됩니다.";
+"TRANSLOC_TITLE" = "앱이 트랜스로케이션된 사본에서 실행 중입니다";
+"TRANSLOC_BODY" = "Gatekeeper가 이 앱을 임시 읽기 전용 위치로 이동했습니다.\n\n1. 앱을 종료하십시오.\n2. Kext-Droplet-macOS.app을 /Applications로 옮기십시오.\n3. 터미널에서 실행하십시오:\n    xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n4. /Applications에서 앱을 다시 여십시오.\n\n트랜스로케이션된 사본에서 계속하면 관리자 암호 대화상자가 나타날 때 조용히 실패할 수 있습니다.";
+"TRANSLOC_CONTINUE" = "그래도 계속";
+
+/* Kext row */
+"ROW_STATUS_READY" = "준비됨";
+"ROW_STATUS_APPLE" = "Apple kext — 거부됨";
+"ROW_STATUS_INVALID" = "잘못됨 — %@";
+"REASON_NOT_KEXT" = ".kext 번들이 아님";
+"REASON_MISSING_PLIST" = "Contents/Info.plist 없음";
+"REASON_NO_BUNDLE_ID" = "CFBundleIdentifier 없음";

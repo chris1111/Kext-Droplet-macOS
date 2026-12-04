@@ -73,20 +73,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         mainMenu.addItem(appItem)
         let appMenu = NSMenu(title: "Kext-Droplet-macOS")
         appItem.submenu = appMenu
-        _ = appMenu.addItem(withTitle: "About Kext-Droplet-macOS",
-                            action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
-                            keyEquivalent: "")
+        let aboutItem = appMenu.addItem(withTitle: L("MENU_ABOUT"),
+                                        action: #selector(showAbout(_:)),
+                                        keyEquivalent: "")
+        aboutItem.target = self
         appMenu.addItem(.separator())
-        _ = appMenu.addItem(withTitle: "Quit Kext-Droplet-macOS",
+        _ = appMenu.addItem(withTitle: L("MENU_QUIT"),
                             action: #selector(NSApplication.terminate(_:)),
                             keyEquivalent: "q")
 
         // Log menu.
         let logItem = NSMenuItem()
         mainMenu.addItem(logItem)
-        let logMenu = NSMenu(title: "Log")
+        let logMenu = NSMenu(title: L("MENU_LOG"))
         logItem.submenu = logMenu
-        let saveItem = logMenu.addItem(withTitle: "Save Log…",
+        let saveItem = logMenu.addItem(withTitle: L("MENU_SAVE_LOG"),
                                        action: #selector(saveLog(_:)),
                                        keyEquivalent: "s")
         saveItem.target = self
@@ -95,20 +96,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // the responder chain (nil target).
         let editItem = NSMenuItem()
         mainMenu.addItem(editItem)
-        let editMenu = NSMenu(title: "Edit")
+        let editMenu = NSMenu(title: L("MENU_EDIT"))
         editItem.submenu = editMenu
-        _ = editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        _ = editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        _ = editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        _ = editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        _ = editMenu.addItem(withTitle: L("MENU_CUT"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        _ = editMenu.addItem(withTitle: L("MENU_COPY"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        _ = editMenu.addItem(withTitle: L("MENU_PASTE"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        _ = editMenu.addItem(withTitle: L("MENU_SELECT_ALL"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
 
         NSApp.mainMenu = mainMenu
+    }
+
+    /// Standard About panel, but with the original icon artwork passed
+    /// explicitly. On macOS 26 Tahoe the system-provided app icon is drawn
+    /// shrunk inside a white squircle; an image from the asset catalog is
+    /// shown as-is, full size.
+    @objc private func showAbout(_ sender: Any?) {
+        var options: [NSApplication.AboutPanelOptionKey: Any] = [:]
+        if let icon = NSImage(named: "AboutIcon")?.copy() as? NSImage {
+            icon.size = NSSize(width: 128, height: 128)
+            options[.applicationIcon] = icon
+        }
+        NSApp.orderFrontStandardAboutPanel(options: options)
     }
 
     /// Writes the console text to a .txt file chosen by the user.
     @objc private func saveLog(_ sender: Any?) {
         let panel = NSSavePanel()
-        panel.title = "Save the installation log"
+        panel.title = L("SAVE_PANEL_TITLE")
         panel.nameFieldStringValue = "Kext-Droplet-macOS-Log.txt"
         let text = model.logText
         let handler: (NSApplication.ModalResponse) -> Void = { response in
@@ -142,12 +156,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showTranslocationWarning() {
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "The app runs from a translocated copy"
-        alert.informativeText = """
-            Gatekeeper moved this app to a temporary read-only location.\n\n            1. Quit the app.\n            2. Move Kext-Droplet-macOS.app to /Applications.\n            3. In Terminal run:\n                xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n            4. Reopen the app from /Applications.\n\n            Continuing from the translocated copy may fail silently\n            when the administrator password dialog appears.
-            """
-        alert.addButton(withTitle: "Continue anyway")
-        alert.addButton(withTitle: "Quit")
+        alert.messageText = L("TRANSLOC_TITLE")
+        alert.informativeText = L("TRANSLOC_BODY")
+        alert.addButton(withTitle: L("TRANSLOC_CONTINUE"))
+        alert.addButton(withTitle: L("BUTTON_QUIT"))
 
         if let window = window {
             alert.beginSheetModal(for: window) { response in
@@ -167,18 +179,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showSipAlertAndQuit() {
         let alert = NSAlert()
         alert.alertStyle = .critical
-        alert.messageText = "System Integrity Protection is enabled"
-        alert.informativeText = """
-            Third-party kexts cannot be installed while SIP is enabled.
-
-            Boot into macOS Recovery, open Terminal and run:
-                csrutil disable
-
-            then reboot, and relaunch Kext-Droplet-macOS.
-
-            The application will now quit.
-            """
-        alert.addButton(withTitle: "Quit")
+        alert.messageText = L("SIP_ALERT_TITLE")
+        alert.informativeText = L("SIP_ALERT_BODY")
+        alert.addButton(withTitle: L("BUTTON_QUIT"))
 
         if let window = window {
             alert.beginSheetModal(for: window) { _ in

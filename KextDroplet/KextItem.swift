@@ -28,11 +28,11 @@ struct KextItem: Identifiable, Equatable {
     var statusText: String {
         switch status {
         case .ready:
-            return "Ready"
+            return L("ROW_STATUS_READY")
         case .appleKext:
-            return "Apple kext — refused"
+            return L("ROW_STATUS_APPLE")
         case .invalid(let reason):
-            return "Invalid — \(reason)"
+            return LF("ROW_STATUS_INVALID", reason)
         }
     }
 
@@ -42,16 +42,16 @@ struct KextItem: Identifiable, Equatable {
 
         guard name.lowercased().hasSuffix(".kext") else {
             return KextItem(id: id, url: url, name: name, bundleID: "",
-                            status: .invalid("not a .kext bundle"))
+                            status: .invalid(L("REASON_NOT_KEXT")))
         }
         guard let bundle = Bundle(url: url) else {
             return KextItem(id: id, url: url, name: name, bundleID: "",
-                            status: .invalid("missing Contents/Info.plist"))
+                            status: .invalid(L("REASON_MISSING_PLIST")))
         }
         let bundleID = bundle.bundleIdentifier ?? ""
         if bundleID.isEmpty {
             return KextItem(id: id, url: url, name: name, bundleID: "",
-                            status: .invalid("no CFBundleIdentifier"))
+                            status: .invalid(L("REASON_NO_BUNDLE_ID")))
         }
         if bundleID.hasPrefix("com.apple.") {
             return KextItem(id: id, url: url, name: name, bundleID: bundleID,

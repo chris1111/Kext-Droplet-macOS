@@ -1,0 +1,61 @@
+/* Localizable.strings — Kext-Droplet-macOS (tr) */
+/*  Created by chris1111 on 03/12/26. */
+
+/* Menu bar */
+"MENU_ABOUT" = "Kext-Droplet-macOS Hakkında";
+"MENU_QUIT" = "Kext-Droplet-macOS'tan Çık";
+"MENU_LOG" = "Günlük";
+"MENU_SAVE_LOG" = "Günlüğü Kaydet…";
+"MENU_EDIT" = "Düzenle";
+"MENU_CUT" = "Kes";
+"MENU_COPY" = "Kopyala";
+"MENU_PASTE" = "Yapıştır";
+"MENU_SELECT_ALL" = "Tümünü Seç";
+
+/* Save panel */
+"SAVE_PANEL_TITLE" = "Kurulum günlüğünü kaydet";
+
+/* Drop zone */
+"DROP_TITLE" = "Kext'lerinizi buraya bırakın";
+"DROP_SUBTITLE" = "Üçüncü taraf .kext paketleri — birden fazla dosya ve klasör desteklenir";
+
+/* SIP row */
+"SIP_ROW_OK" = "SIP: devre dışı — üçüncü taraf kext'lere hazır";
+
+/* Queue */
+"QUEUE_EMPTY" = "Henüz kext eklenmedi.";
+
+/* Buttons */
+"BUTTON_CLEAR" = "Temizle";
+"BUTTON_INSTALL" = "%d kext yükle";
+"BUTTON_INSTALLING" = "Yükleniyor…";
+"BUTTON_QUIT" = "Çık";
+
+/* Status messages */
+"STATUS_WAITING" = "Kext'ler bekleniyor… üçüncü taraf .kext paketlerini yukarı bırakın.";
+"STATUS_NO_INSTALLABLE" = "Yüklenebilir kext yok — Apple kext'leri ve geçersiz paketler reddedilir.";
+"STATUS_READY" = "/Library/Extensions içine yüklenmeye hazır %d kext.";
+"STATUS_INSTALLING" = "Yükleniyor… iletişim kutusuna yönetici parolanızı girin.";
+"STATUS_CANCELED" = "Yükleme iptal edildi.";
+"STATUS_FAILED" = "Yükleme başarısız — aşağıdaki günlüğe bakın.";
+"STATUS_SIP_ENABLED" = "SIP etkin — yükleme reddedildi.";
+"STATUS_DONE" = "Tamamlandı — %d kext yüklendi. Yüklemek için Mac'inizi yeniden başlatın. macOS bir güvenlik istemi gösterirse, kext'leri Sistem Ayarları ▸ Gizlilik ve Güvenlik bölümünden onaylayın.";
+"STATUS_TOUCH_FAILED" = "%d kext yüklendi — ancak önbellek yenilemesi başarısız oldu. Terminal'de şunu çalıştırın: sudo touch /Library/Extensions — sonra yeniden başlatın.";
+"STATUS_PARTIAL" = "%d/%d kext yüklendi — aşağıdaki günlüğe bakın.";
+"STATUS_NOT_RUN" = "Hiçbir şey yüklenmedi — sudo betiği çalıştırılmadı.";
+"STATUS_NO_VALID" = "Yüklenecek geçerli kext yok.";
+
+/* Alerts */
+"SIP_ALERT_TITLE" = "Sistem Bütünlüğü Koruması etkin";
+"SIP_ALERT_BODY" = "SIP etkinken üçüncü taraf kext'ler yüklenemez.\n\nmacOS Kurtarma'da başlatın, Terminal'i açın ve şunu çalıştırın:\n    csrutil disable\n\nsonra yeniden başlatın ve Kext-Droplet-macOS'ı yeniden açın.\n\nUygulama şimdi kapanacak.";
+"TRANSLOC_TITLE" = "Uygulama taşınmış (translocated) bir kopyadan çalışıyor";
+"TRANSLOC_BODY" = "Gatekeeper bu uygulamayı geçici, salt okunur bir konuma taşıdı.\n\n1. Uygulamadan çıkın.\n2. Kext-Droplet-macOS.app uygulamasını /Applications konumuna taşıyın.\n3. Terminal'de şunu çalıştırın:\n    xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n4. Uygulamayı /Applications konumundan yeniden açın.\n\nTaşınmış kopyadan devam etmek, yönetici parola penceresi göründüğünde sessizce başarısız olabilir.";
+"TRANSLOC_CONTINUE" = "Yine de devam et";
+
+/* Kext row */
+"ROW_STATUS_READY" = "Hazır";
+"ROW_STATUS_APPLE" = "Apple kext — reddedildi";
+"ROW_STATUS_INVALID" = "Geçersiz — %@";
+"REASON_NOT_KEXT" = ".kext paketi değil";
+"REASON_MISSING_PLIST" = "Contents/Info.plist eksik";
+"REASON_NO_BUNDLE_ID" = "CFBundleIdentifier yok";

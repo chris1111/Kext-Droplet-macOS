@@ -1,0 +1,61 @@
+/* Localizable.strings — Kext-Droplet-macOS (da) */
+/*  Created by chris1111 on 03/12/26. */
+
+/* Menu bar */
+"MENU_ABOUT" = "Om Kext-Droplet-macOS";
+"MENU_QUIT" = "Afslut Kext-Droplet-macOS";
+"MENU_LOG" = "Log";
+"MENU_SAVE_LOG" = "Gem log…";
+"MENU_EDIT" = "Redigér";
+"MENU_CUT" = "Klip";
+"MENU_COPY" = "Kopier";
+"MENU_PASTE" = "Sæt ind";
+"MENU_SELECT_ALL" = "Vælg alt";
+
+/* Save panel */
+"SAVE_PANEL_TITLE" = "Gem installationsloggen";
+
+/* Drop zone */
+"DROP_TITLE" = "Slip dine kexts her";
+"DROP_SUBTITLE" = ".kext-bundter fra tredjepart — flere filer og mapper understøttes";
+
+/* SIP row */
+"SIP_ROW_OK" = "SIP: deaktiveret — klar til tredjeparts-kexts";
+
+/* Queue */
+"QUEUE_EMPTY" = "Ingen kexts tilføjet endnu.";
+
+/* Buttons */
+"BUTTON_CLEAR" = "Ryd";
+"BUTTON_INSTALL" = "Installér %d kext(s)";
+"BUTTON_INSTALLING" = "Installerer…";
+"BUTTON_QUIT" = "Afslut";
+
+/* Status messages */
+"STATUS_WAITING" = "Venter på kexts… slip .kext-bundter fra tredjepart ovenfor.";
+"STATUS_NO_INSTALLABLE" = "Ingen installerbare kexts — Apple-kexts og ugyldige bundter afvises.";
+"STATUS_READY" = "%d kext(s) klar til installation i /Library/Extensions.";
+"STATUS_INSTALLING" = "Installerer… indtast din administratoradgangskode i dialogen.";
+"STATUS_CANCELED" = "Installation annulleret.";
+"STATUS_FAILED" = "Installationen mislykkedes — se loggen nedenfor.";
+"STATUS_SIP_ENABLED" = "SIP er aktiveret — installation nægtet.";
+"STATUS_DONE" = "Færdig — %d kext(s) installeret. Genstart din Mac for at indlæse dem. Hvis macOS viser en sikkerhedsprompt, skal du godkende kexts under Systemindstillinger ▸ Anonymitet og sikkerhed.";
+"STATUS_TOUCH_FAILED" = "%d kext(s) installeret — men opdatering af cachen mislykkedes. Kør i Terminal: sudo touch /Library/Extensions — og genstart derefter.";
+"STATUS_PARTIAL" = "%d/%d kext(s) installeret — se loggen nedenfor.";
+"STATUS_NOT_RUN" = "Intet blev installeret — sudo-scriptet blev ikke kørt.";
+"STATUS_NO_VALID" = "Ingen gyldige kexts at installere.";
+
+/* Alerts */
+"SIP_ALERT_TITLE" = "System Integrity Protection er aktiveret";
+"SIP_ALERT_BODY" = "Tredjeparts-kexts kan ikke installeres, mens SIP er aktiveret.\n\nStart op i macOS-gendannelse, åbn Terminal og kør:\n    csrutil disable\n\ngenstart derefter, og åbn Kext-Droplet-macOS igen.\n\nProgrammet afsluttes nu.";
+"TRANSLOC_TITLE" = "Programmet kører fra en translokeret kopi";
+"TRANSLOC_BODY" = "Gatekeeper flyttede programmet til en midlertidig skrivebeskyttet placering.\n\n1. Afslut programmet.\n2. Flyt Kext-Droplet-macOS.app til /Applications.\n3. Kør i Terminal:\n    xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n4. Åbn programmet igen fra /Applications.\n\nDet kan mislykkes lydløst at fortsætte fra den translokerede kopi, når dialogen med administratoradgangskoden vises.";
+"TRANSLOC_CONTINUE" = "Fortsæt alligevel";
+
+/* Kext row */
+"ROW_STATUS_READY" = "Klar";
+"ROW_STATUS_APPLE" = "Apple-kext — afvist";
+"ROW_STATUS_INVALID" = "Ugyldig — %@";
+"REASON_NOT_KEXT" = "ikke et .kext-bundt";
+"REASON_MISSING_PLIST" = "Contents/Info.plist mangler";
+"REASON_NO_BUNDLE_ID" = "intet CFBundleIdentifier";

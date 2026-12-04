@@ -16,7 +16,7 @@ final class KextModel: ObservableObject {
     @Published var logText: String = ""
     @Published var isInstalling = false
     @Published var dropActive = false
-    @Published var statusMessage = "Waiting for kexts… drop third-party .kext bundles above."
+    @Published var statusMessage = L("STATUS_WAITING")
 
     /// Set by AppDelegate — shows the SIP alert and quits the app.
     var sipBlockedHandler: (() -> Void)?
@@ -33,7 +33,7 @@ final class KextModel: ObservableObject {
         let status = SipChecker.check()
         log("SIP: \(SipChecker.description(of: status))")
         if status != .disabled {
-            statusMessage = "System Integrity Protection is enabled."
+            statusMessage = L("SIP_ALERT_TITLE")
             sipBlockedHandler?()
         }
     }
@@ -111,10 +111,10 @@ final class KextModel: ObservableObject {
         let ready = readyItems.count
         if ready == 0 {
             statusMessage = items.isEmpty
-                ? "Waiting for kexts… drop third-party .kext bundles above."
-                : "No installable kext — Apple kexts and invalid bundles are refused."
+                ? L("STATUS_WAITING")
+                : L("STATUS_NO_INSTALLABLE")
         } else {
-            statusMessage = "\(ready) kext(s) ready to install in /Library/Extensions."
+            statusMessage = LF("STATUS_READY", ready)
         }
     }
 
@@ -127,19 +127,19 @@ final class KextModel: ObservableObject {
         let sip = SipChecker.check()
         guard sip == .disabled else {
             log("SIP: \(SipChecker.description(of: sip))")
-            statusMessage = "SIP is enabled — installation refused."
+            statusMessage = L("STATUS_SIP_ENABLED")
             sipBlockedHandler?()
             return
         }
 
         let ready = readyItems
         guard !ready.isEmpty else {
-            statusMessage = "No valid kext to install."
+            statusMessage = L("STATUS_NO_VALID")
             return
         }
 
         isInstalling = true
-        statusMessage = "Installing… enter your administrator password in the dialog."
+        statusMessage = L("STATUS_INSTALLING")
 
         log("")
         log("-- Installing \(ready.count) kext(s) in \(KextInstaller.destination) --")
@@ -169,13 +169,13 @@ final class KextModel: ObservableObject {
         isInstalling = false
 
         if result.canceled && result.results.isEmpty {
-            statusMessage = "Installation canceled."
+            statusMessage = L("STATUS_CANCELED")
             log("!! Canceled by user.")
             return
         }
 
         if !result.executed {
-            statusMessage = "Installation failed — see the log below."
+            statusMessage = L("STATUS_FAILED")
             log("!! Could not start the installer — nothing was installed.")
             let err = result.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
             if !err.isEmpty { log("!! \(err)") }
@@ -185,7 +185,7 @@ final class KextModel: ObservableObject {
         // No marker came back: the root script never executed (password
         // refused, dialog dismissed, osascript error). Nothing was touched.
         if !result.scriptRan {
-            statusMessage = "Nothing was installed — the sudo script did not run."
+            statusMessage = L("STATUS_NOT_RUN")
             log("!! The install script did not run — nothing was installed.")
             log("   osascript exited with code \(result.exitCode) (\(result.reason))")
             if result.reason == "signal" {
@@ -245,7 +245,7 @@ final class KextModel: ObservableObject {
         }
 
         if !result.results.isEmpty && ok == result.results.count && result.touchOK {
-            statusMessage = "Done — \(ok) kext(s) installed. Restart your Mac to load them. If macOS shows a security prompt, approve the kexts in System Settings ▸ Privacy & Security."
+            statusMessage = LF("STATUS_DONE", ok)
             log("")
             log("Restart required. If macOS blocked a kext, allow it in")
             log("System Settings ▸ Privacy & Security — or it loads silently")
@@ -253,11 +253,11 @@ final class KextModel: ObservableObject {
         } else if ok > 0 && ok == result.results.count {
             // Everything copied with correct permissions, only the cache
             // refresh (touch) failed — give the exact recovery command.
-            statusMessage = "Installed \(ok) kext(s) — but the cache refresh failed. In Terminal run: sudo touch /Library/Extensions — then restart."
+            statusMessage = LF("STATUS_TOUCH_FAILED", ok)
         } else if ok > 0 {
-            statusMessage = "Installed \(ok)/\(result.results.count) kext(s) — see the log below."
+            statusMessage = LF("STATUS_PARTIAL", ok, result.results.count)
         } else {
-            statusMessage = "Installation failed — see the log below."
+            statusMessage = L("STATUS_FAILED")
             if !result.stderr.isEmpty {
                 log("!! osascript: \(result.stderr.trimmingCharacters(in: .whitespacesAndNewlines))")
             }

@@ -1,0 +1,61 @@
+/* Localizable.strings — Kext-Droplet-macOS (ru) */
+/*  Created by chris1111 on 03/12/26. */
+
+/* Menu bar */
+"MENU_ABOUT" = "О программе Kext-Droplet-macOS";
+"MENU_QUIT" = "Завершить Kext-Droplet-macOS";
+"MENU_LOG" = "Журнал";
+"MENU_SAVE_LOG" = "Сохранить журнал…";
+"MENU_EDIT" = "Редактирование";
+"MENU_CUT" = "Вырезать";
+"MENU_COPY" = "Копировать";
+"MENU_PASTE" = "Вставить";
+"MENU_SELECT_ALL" = "Выделить всё";
+
+/* Save panel */
+"SAVE_PANEL_TITLE" = "Сохранить журнал установки";
+
+/* Drop zone */
+"DROP_TITLE" = "Перетащите кексты сюда";
+"DROP_SUBTITLE" = "Сторонние .kext-бандлы — поддерживается несколько файлов и папок";
+
+/* SIP row */
+"SIP_ROW_OK" = "SIP: отключён — готово к установке сторонних кекстов";
+
+/* Queue */
+"QUEUE_EMPTY" = "Кексты ещё не добавлены.";
+
+/* Buttons */
+"BUTTON_CLEAR" = "Очистить";
+"BUTTON_INSTALL" = "Установить кекстов: %d";
+"BUTTON_INSTALLING" = "Установка…";
+"BUTTON_QUIT" = "Завершить";
+
+/* Status messages */
+"STATUS_WAITING" = "Ожидание кекстов… перетащите сторонние .kext-бандлы выше.";
+"STATUS_NO_INSTALLABLE" = "Нет кекстов для установки — кексты Apple и недопустимые бандлы отклоняются.";
+"STATUS_READY" = "Готово к установке в /Library/Extensions: %d.";
+"STATUS_INSTALLING" = "Установка… введите пароль администратора в диалоговом окне.";
+"STATUS_CANCELED" = "Установка отменена.";
+"STATUS_FAILED" = "Не удалось выполнить установку — см. журнал ниже.";
+"STATUS_SIP_ENABLED" = "SIP включён — установка отклонена.";
+"STATUS_DONE" = "Готово — установлено кекстов: %d. Перезагрузите Mac для их загрузки. Если macOS покажет запрос безопасности, одобрьте кексты в Системные настройки ▸ Конфиденциальность и безопасность.";
+"STATUS_TOUCH_FAILED" = "Установлено кекстов: %d — но обновление кеша не удалось. В Терминале выполните: sudo touch /Library/Extensions — затем перезагрузитесь.";
+"STATUS_PARTIAL" = "Установлено %d/%d кекстов — см. журнал ниже.";
+"STATUS_NOT_RUN" = "Ничего не установлено — сценарий sudo не выполнен.";
+"STATUS_NO_VALID" = "Нет допустимых кекстов для установки.";
+
+/* Alerts */
+"SIP_ALERT_TITLE" = "Защита целостности системы (SIP) включена";
+"SIP_ALERT_BODY" = "Сторонние кексты нельзя устанавливать при включённом SIP.\n\nЗагрузитесь в macOS Recovery, откройте Терминал и выполните:\n    csrutil disable\n\nзатем перезагрузитесь и снова запустите Kext-Droplet-macOS.\n\nПриложение сейчас завершится.";
+"TRANSLOC_TITLE" = "Приложение запущено из транслокированной копии";
+"TRANSLOC_BODY" = "Gatekeeper переместил это приложение во временную папку только для чтения.\n\n1. Завершите приложение.\n2. Переместите Kext-Droplet-macOS.app в /Applications.\n3. В Терминале выполните:\n    xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n4. Снова откройте приложение из /Applications.\n\nПродолжение работы из транслокированной копии может тихо завершиться неудачей при появлении окна пароля администратора.";
+"TRANSLOC_CONTINUE" = "Всё равно продолжить";
+
+/* Kext row */
+"ROW_STATUS_READY" = "Готов";
+"ROW_STATUS_APPLE" = "Кекст Apple — отклонён";
+"ROW_STATUS_INVALID" = "Недопустим — %@";
+"REASON_NOT_KEXT" = "не .kext-бандл";
+"REASON_MISSING_PLIST" = "отсутствует Contents/Info.plist";
+"REASON_NO_BUNDLE_ID" = "нет CFBundleIdentifier";

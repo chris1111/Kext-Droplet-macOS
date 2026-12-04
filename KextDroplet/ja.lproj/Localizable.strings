@@ -1,0 +1,61 @@
+/* Localizable.strings — Kext-Droplet-macOS (ja) */
+/*  Created by chris1111 on 03/12/26. */
+
+/* Menu bar */
+"MENU_ABOUT" = "Kext-Droplet-macOS について";
+"MENU_QUIT" = "Kext-Droplet-macOS を終了";
+"MENU_LOG" = "ログ";
+"MENU_SAVE_LOG" = "ログを保存…";
+"MENU_EDIT" = "編集";
+"MENU_CUT" = "切り取り";
+"MENU_COPY" = "コピー";
+"MENU_PASTE" = "ペースト";
+"MENU_SELECT_ALL" = "すべてを選択";
+
+/* Save panel */
+"SAVE_PANEL_TITLE" = "インストールログを保存";
+
+/* Drop zone */
+"DROP_TITLE" = "ここに kext をドロップ";
+"DROP_SUBTITLE" = "サードパーティの .kext バンドル — 複数のファイルとフォルダに対応";
+
+/* SIP row */
+"SIP_ROW_OK" = "SIP: 無効 — サードパーティ kext をインストールできます";
+
+/* Queue */
+"QUEUE_EMPTY" = "kext はまだ追加されていません。";
+
+/* Buttons */
+"BUTTON_CLEAR" = "クリア";
+"BUTTON_INSTALL" = "%d 個の kext をインストール";
+"BUTTON_INSTALLING" = "インストール中…";
+"BUTTON_QUIT" = "終了";
+
+/* Status messages */
+"STATUS_WAITING" = "kext を待っています… 上にサードパーティの .kext バンドルをドロップしてください。";
+"STATUS_NO_INSTALLABLE" = "インストール可能な kext がありません — Apple の kext と無効なバンドルは拒否されます。";
+"STATUS_READY" = "%d 個の kext が /Library/Extensions へのインストール準備できました。";
+"STATUS_INSTALLING" = "インストール中… ダイアログで管理者パスワードを入力してください。";
+"STATUS_CANCELED" = "インストールがキャンセルされました。";
+"STATUS_FAILED" = "インストールに失敗しました — 下のログを参照してください。";
+"STATUS_SIP_ENABLED" = "SIP が有効なため、インストールは拒否されました。";
+"STATUS_DONE" = "完了 — %d 個の kext をインストールしました。読み込むには Mac を再起動してください。macOS がセキュリティ確認を表示した場合は、システム設定 ▸ プライバシーとセキュリティ で kext を許可してください。";
+"STATUS_TOUCH_FAILED" = "%d 個の kext をインストールしましたが、キャッシュの更新に失敗しました。ターミナルで sudo touch /Library/Extensions を実行してから再起動してください。";
+"STATUS_PARTIAL" = "%d/%d 個の kext をインストールしました — 下のログを参照してください。";
+"STATUS_NOT_RUN" = "何もインストールされていません — sudo スクリプトが実行されませんでした。";
+"STATUS_NO_VALID" = "インストールできる有効な kext がありません。";
+
+/* Alerts */
+"SIP_ALERT_TITLE" = "システム整合性保護（SIP）が有効です";
+"SIP_ALERT_BODY" = "SIP が有効な間は、サードパーティの kext はインストールできません。\n\nmacOS リカバリーを起動し、ターミナルを開いて次を実行してください：\n    csrutil disable\n\nその後再起動し、Kext-Droplet-macOS を再度起動してください。\n\nアプリケーションを終了します。";
+"TRANSLOC_TITLE" = "アプリがトランスロケーションされたコピーから実行されています";
+"TRANSLOC_BODY" = "Gatekeeper がこのアプリを一時的な読み取り専用の場所に移動しました。\n\n1. アプリを終了します。\n2. Kext-Droplet-macOS.app を /Applications に移動します。\n3. ターミナルで実行します：\n    xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n4. /Applications からアプリを再度開きます。\n\nトランスロケーションされたコピーから続行すると、管理者パスワードのダイアログ表示時に失敗する場合があります。";
+"TRANSLOC_CONTINUE" = "このまま続ける";
+
+/* Kext row */
+"ROW_STATUS_READY" = "準備完了";
+"ROW_STATUS_APPLE" = "Apple の kext — 拒否";
+"ROW_STATUS_INVALID" = "無効 — %@";
+"REASON_NOT_KEXT" = ".kext バンドルではありません";
+"REASON_MISSING_PLIST" = "Contents/Info.plist がありません";
+"REASON_NO_BUNDLE_ID" = "CFBundleIdentifier がありません";

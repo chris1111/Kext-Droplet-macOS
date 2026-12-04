@@ -1,0 +1,61 @@
+/* Localizable.strings — Kext-Droplet-macOS (nl) */
+/*  Created by chris1111 on 03/12/26. */
+
+/* Menu bar */
+"MENU_ABOUT" = "Over Kext-Droplet-macOS";
+"MENU_QUIT" = "Stop Kext-Droplet-macOS";
+"MENU_LOG" = "Log";
+"MENU_SAVE_LOG" = "Bewaar log…";
+"MENU_EDIT" = "Wijzig";
+"MENU_CUT" = "Knip";
+"MENU_COPY" = "Kopieer";
+"MENU_PASTE" = "Plak";
+"MENU_SELECT_ALL" = "Selecteer alles";
+
+/* Save panel */
+"SAVE_PANEL_TITLE" = "Bewaar het installatielog";
+
+/* Drop zone */
+"DROP_TITLE" = "Sleep je kexts hierheen";
+"DROP_SUBTITLE" = ".kext-bundles van derden — meerdere bestanden en mappen ondersteund";
+
+/* SIP row */
+"SIP_ROW_OK" = "SIP: uitgeschakeld — klaar voor kexts van derden";
+
+/* Queue */
+"QUEUE_EMPTY" = "Nog geen kexts toegevoegd.";
+
+/* Buttons */
+"BUTTON_CLEAR" = "Wis";
+"BUTTON_INSTALL" = "Installeer %d kext(s)";
+"BUTTON_INSTALLING" = "Installeren…";
+"BUTTON_QUIT" = "Stop";
+
+/* Status messages */
+"STATUS_WAITING" = "Wachten op kexts… sleep hierboven .kext-bundles van derden.";
+"STATUS_NO_INSTALLABLE" = "Geen installeerbare kext — Apple-kexts en ongeldige bundles worden geweigerd.";
+"STATUS_READY" = "%d kext(s) klaar om te installeren in /Library/Extensions.";
+"STATUS_INSTALLING" = "Installeren… voer je beheerderswachtwoord in het dialoogvenster in.";
+"STATUS_CANCELED" = "Installatie geannuleerd.";
+"STATUS_FAILED" = "Installatie mislukt — zie het log hieronder.";
+"STATUS_SIP_ENABLED" = "SIP is ingeschakeld — installatie geweigerd.";
+"STATUS_DONE" = "Klaar — %d kext(s) geïnstalleerd. Herstart je Mac om ze te laden. Als macOS een beveiligingsvraag toont, keur de kexts goed in Systeeminstellingen ▸ Privacy & beveiliging.";
+"STATUS_TOUCH_FAILED" = "%d kext(s) geïnstalleerd — maar het verversen van de cache mislukte. Voer in Terminal uit: sudo touch /Library/Extensions — en herstart.";
+"STATUS_PARTIAL" = "%d/%d kext(s) geïnstalleerd — zie het log hieronder.";
+"STATUS_NOT_RUN" = "Er is niets geïnstalleerd — het sudo-script werd niet uitgevoerd.";
+"STATUS_NO_VALID" = "Geen geldige kext om te installeren.";
+
+/* Alerts */
+"SIP_ALERT_TITLE" = "System Integrity Protection is ingeschakeld";
+"SIP_ALERT_BODY" = "Kexts van derden kunnen niet worden geïnstalleerd zolang SIP is ingeschakeld.\n\nStart op in macOS-herstel, open Terminal en voer uit:\n    csrutil disable\n\nherstart daarna en start Kext-Droplet-macOS opnieuw.\n\nDe applicatie wordt nu afgesloten.";
+"TRANSLOC_TITLE" = "De app draait vanaf een getransloceerde kopie";
+"TRANSLOC_BODY" = "Gatekeeper heeft deze app naar een tijdelijke alleen-lezen locatie verplaatst.\n\n1. Stop de app.\n2. Verplaats Kext-Droplet-macOS.app naar /Applications.\n3. Voer in Terminal uit:\n    xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n4. Open de app opnieuw vanuit /Applications.\n\nVerdergaan vanaf de getransloceerde kopie kan stilletjes mislukken wanneer het wachtwoordvenster van de beheerder verschijnt.";
+"TRANSLOC_CONTINUE" = "Toch doorgaan";
+
+/* Kext row */
+"ROW_STATUS_READY" = "Gereed";
+"ROW_STATUS_APPLE" = "Apple-kext — geweigerd";
+"ROW_STATUS_INVALID" = "Ongeldig — %@";
+"REASON_NOT_KEXT" = "geen .kext-bundle";
+"REASON_MISSING_PLIST" = "Contents/Info.plist ontbreekt";
+"REASON_NO_BUNDLE_ID" = "geen CFBundleIdentifier";

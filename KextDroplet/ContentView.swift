@@ -78,14 +78,14 @@ struct ContentView: View {
                 .strokeBorder(model.dropActive ? Palette.accentBlue : Palette.zoneBorder,
                               lineWidth: model.dropActive ? 3 : 2)
             VStack(spacing: 14) {
-                Text("Drop your Kexts here")
+                Text(verbatim: L("DROP_TITLE"))
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundColor(Palette.primaryText)
                 Image("KextIcon")
                     .resizable()
                     .frame(width: 128, height: 128)
                     .opacity(model.dropActive ? 1.0 : 0.92)
-                Text("Third-party .kext bundles — multiple files and folders supported")
+                Text(verbatim: L("DROP_SUBTITLE"))
                     .font(.system(size: 12))
                     .foregroundColor(Palette.secondaryText)
                     .multilineTextAlignment(.center)
@@ -105,7 +105,7 @@ struct ContentView: View {
             Circle()
                 .fill(Palette.okGreen)
                 .frame(width: 9, height: 9)
-            Text("SIP: disabled — ready for third-party kexts")
+            Text(verbatim: L("SIP_ROW_OK"))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(Palette.primaryText)
             Spacer()
@@ -121,7 +121,7 @@ struct ContentView: View {
         Group {
             if model.items.isEmpty {
                 HStack {
-                    Text("No kexts added yet.")
+                    Text(verbatim: L("QUEUE_EMPTY"))
                         .font(.system(size: 12))
                         .foregroundColor(Palette.secondaryText)
                     Spacer()
@@ -150,7 +150,7 @@ struct ContentView: View {
     private var actionRow: some View {
         HStack(spacing: 10) {
             Button(action: { model.clear() }) {
-                Text(verbatim: "Clear")
+                Text(verbatim: L("BUTTON_CLEAR"))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(hasContent ? Palette.primaryText : Palette.secondaryText)
                     .padding(.horizontal, 16)
@@ -201,10 +201,9 @@ struct ContentView: View {
 
     private var installButtonTitle: String {
         if model.isInstalling {
-            return "Installing…"
+            return L("BUTTON_INSTALLING")
         }
-        let suffix = readyCount == 1 ? "" : "s"
-        return "Install \(readyCount) Kext\(suffix)"
+        return LF("BUTTON_INSTALL", readyCount)
     }
 }
 

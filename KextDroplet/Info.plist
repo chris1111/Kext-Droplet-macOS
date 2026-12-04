@@ -5,6 +5,25 @@
 <dict>
         <key>CFBundleDevelopmentRegion</key>
         <string>en</string>
+        <key>CFBundleLocalizations</key>
+        <array>
+                <string>da</string>
+                <string>de</string>
+                <string>en</string>
+                <string>es</string>
+                <string>fr-CA</string>
+                <string>fr</string>
+                <string>it</string>
+                <string>ja</string>
+                <string>ko</string>
+                <string>nl</string>
+                <string>pl</string>
+                <string>pt-PT</string>
+                <string>ru</string>
+                <string>sv</string>
+                <string>tr</string>
+                <string>zh-Hans</string>
+        </array>
         <key>CFBundleDisplayName</key>
         <string>Kext-Droplet-macOS</string>
         <key>CFBundleExecutable</key>
@@ -18,9 +37,9 @@
         <key>CFBundlePackageType</key>
         <string>APPL</string>
         <key>CFBundleShortVersionString</key>
-        <string>1.3</string>
+        <string>1.4</string>
         <key>CFBundleVersion</key>
-        <string>5</string>
+        <string>6</string>
         <key>LSApplicationCategoryType</key>
         <string>public.app-category.utilities</string>
         <key>LSMinimumSystemVersion</key>

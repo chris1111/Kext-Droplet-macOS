@@ -1,0 +1,61 @@
+/* Localizable.strings — Kext-Droplet-macOS (zh-Hans) */
+/*  Created by chris1111 on 03/12/26. */
+
+/* Menu bar */
+"MENU_ABOUT" = "关于 Kext-Droplet-macOS";
+"MENU_QUIT" = "退出 Kext-Droplet-macOS";
+"MENU_LOG" = "日志";
+"MENU_SAVE_LOG" = "存储日志…";
+"MENU_EDIT" = "编辑";
+"MENU_CUT" = "剪切";
+"MENU_COPY" = "拷贝";
+"MENU_PASTE" = "粘贴";
+"MENU_SELECT_ALL" = "全选";
+
+/* Save panel */
+"SAVE_PANEL_TITLE" = "存储安装日志";
+
+/* Drop zone */
+"DROP_TITLE" = "将您的 kext 拖放到这里";
+"DROP_SUBTITLE" = "第三方 .kext 捆绑包 — 支持多个文件和文件夹";
+
+/* SIP row */
+"SIP_ROW_OK" = "SIP：已停用 — 已就绪，可安装第三方 kext";
+
+/* Queue */
+"QUEUE_EMPTY" = "尚未添加 kext。";
+
+/* Buttons */
+"BUTTON_CLEAR" = "清除";
+"BUTTON_INSTALL" = "安装 %d 个 kext";
+"BUTTON_INSTALLING" = "正在安装…";
+"BUTTON_QUIT" = "退出";
+
+/* Status messages */
+"STATUS_WAITING" = "正在等待 kext… 请将第三方 .kext 捆绑包拖放到上方。";
+"STATUS_NO_INSTALLABLE" = "没有可安装的 kext — Apple kext 和无效捆绑包会被拒绝。";
+"STATUS_READY" = "%d 个 kext 已就绪，可安装到 /Library/Extensions。";
+"STATUS_INSTALLING" = "正在安装… 请在对话框中输入您的管理员密码。";
+"STATUS_CANCELED" = "安装已取消。";
+"STATUS_FAILED" = "安装失败 — 请查看下方日志。";
+"STATUS_SIP_ENABLED" = "SIP 已启用 — 安装被拒绝。";
+"STATUS_DONE" = "完成 — 已安装 %d 个 kext。请重启 Mac 以载入它们。如果 macOS 显示安全提示，请在系统设置 ▸ 隐私与安全性中批准这些 kext。";
+"STATUS_TOUCH_FAILED" = "已安装 %d 个 kext — 但缓存刷新失败。请在终端运行：sudo touch /Library/Extensions — 然后重启。";
+"STATUS_PARTIAL" = "已安装 %d/%d 个 kext — 请查看下方日志。";
+"STATUS_NOT_RUN" = "未安装任何内容 — sudo 脚本未运行。";
+"STATUS_NO_VALID" = "没有有效的 kext 可安装。";
+
+/* Alerts */
+"SIP_ALERT_TITLE" = "系统完整性保护已启用";
+"SIP_ALERT_BODY" = "在 SIP 启用期间，无法安装第三方 kext。\n\n请启动到 macOS 恢复模式，打开终端并运行：\n    csrutil disable\n\n然后重启，并重新打开 Kext-Droplet-macOS。\n\n应用程序即将退出。";
+"TRANSLOC_TITLE" = "应用正在从转换后的副本运行";
+"TRANSLOC_BODY" = "Gatekeeper 已将此应用移至临时只读位置。\n\n1. 退出应用。\n2. 将 Kext-Droplet-macOS.app 移到 /Applications。\n3. 在终端运行：\n    xattr -dr com.apple.quarantine '/Applications/Kext-Droplet-macOS.app'\n\n4. 从 /Applications 重新打开应用。\n\n从转换后的副本继续运行，在管理员密码对话框出现时可能会静默失败。";
+"TRANSLOC_CONTINUE" = "仍要继续";
+
+/* Kext row */
+"ROW_STATUS_READY" = "就绪";
+"ROW_STATUS_APPLE" = "Apple kext — 已拒绝";
+"ROW_STATUS_INVALID" = "无效 — %@";
+"REASON_NOT_KEXT" = "不是 .kext 捆绑包";
+"REASON_MISSING_PLIST" = "缺少 Contents/Info.plist";
+"REASON_NO_BUNDLE_ID" = "缺少 CFBundleIdentifier";
