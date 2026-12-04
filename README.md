@@ -11,4 +11,11 @@ Usage ➦ [Readme](https://github.com/chris1111/Kext-Droplet-macOS/blob/Master/U
 
 #### Download ➤ [Kext-Droplet-macOS](https://github.com/chris1111/Kext-Droplet-macOS/releases/tag/V1)
 
+### Building the Project:
+
+- [x] `Clone and build Kext-Droplet-macOS:` Requirement Xcode 26
+```bash
+git clone https://github.com/chris1111/Kext-Droplet-macOS.git && cd $HOME/Kext-Droplet-macOS && ./Build_App.tool
+```
+
 ##### DISCLAIMER: This program will not be held responsible for any damage caused to your device!
